@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de items de Minecraft</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- Con defer los scripts se ejecutan cuando el HTML ya está cargado -->
+    <script src="js/item.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Buscador de items de Minecraft</h1>
+        <p>Escribe el nombre de un item para ver su información.</p>
+    </header>
+
+    <main>
+        <!-- Zona de búsqueda -->
+        <section id="zonaBusqueda">
+            <form id="formBusqueda">
+                <input type="text" id="inputBusqueda" placeholder="Ej: diamante, espada, antorcha..." required>
+                <button type="submit" id="btnBuscar">Buscar</button>
+            </form>
+            <p id="mensaje"></p>
+        </section>
+
+        <!-- Aquí se muestran los resultados de la búsqueda -->
+        <section id="zonaResultados">
+            <h2>Resultados</h2>
+            <div id="resultados"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Proyecto de Desarrollo Web en Entorno Cliente</p>
+    </footer>
+</body>
+</html>

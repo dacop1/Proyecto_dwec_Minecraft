@@ -1,0 +1,226 @@
+/* =====================================================
+   Estilos - Buscador de items de Minecraft
+   Inspirado en el mundo de Minecraft:
+   cielo, hierba, tierra, piedra y diamante.
+   Todo hecho solo con CSS (sin imágenes externas).
+   ===================================================== */
+ 
+/* ---------- Paleta ----------
+   Cielo:            #7ec0ff  ->  #bfe3ff
+   Hierba:           #5dbb3a  (oscura #3e8a22, clara #8ad65e)
+   Tierra:           #8b5a2b  (oscura #5e3b1a)
+   Piedra (paneles): #c6c6c6  (luz #ffffff, sombra #555555)
+   Borde negro:      #1e1e1e
+   Diamante:         #4aedd9  (oscuro #1fa3a0)
+   Oro (avisos):     #fcdc4d
+   Texto oscuro:     #3f3f3f
+-------------------------------- */
+ 
+* {
+    box-sizing: border-box;
+}
+ 
+/* Pie de página siempre abajo */
+html, body {
+    height: 100%;
+}
+ 
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Courier New", Courier, monospace;
+    color: #3f3f3f;
+    /* Cielo de día */
+    background: linear-gradient(180deg, #7ec0ff 0%, #bfe3ff 100%);
+    background-attachment: fixed;
+}
+ 
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+ 
+/* ---------- Cabecera: bloque de hierba ---------- */
+header {
+    text-align: center;
+    padding: 30px 15px 40px 15px;
+    border-bottom: 4px solid #1e1e1e;
+    /* Capa de hierba arriba (con borde "pixelado") y tierra debajo */
+    background:
+        repeating-linear-gradient(90deg, #5dbb3a 0px, #5dbb3a 16px, #3e8a22 16px, #3e8a22 32px) top / 100% 14px no-repeat,
+        linear-gradient(180deg, #5dbb3a 0px, #5dbb3a 22px, #8b5a2b 22px),
+        #8b5a2b;
+    box-shadow: inset 0 -12px 0 #5e3b1a;
+}
+ 
+header h1 {
+    margin: 10px 0 8px 0;
+    color: #ffffff;
+    font-size: 2.2em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    /* Sombra dura, tipo letras de bloque */
+    text-shadow: 3px 3px 0 #3f3f3f, 6px 6px 0 #1e1e1e;
+}
+ 
+header p {
+    margin: 0;
+    color: #fcdc4d;
+    text-shadow: 2px 2px 0 #1e1e1e;
+}
+ 
+/* ---------- Paneles tipo inventario (piedra) ---------- */
+section {
+    margin-bottom: 30px;
+    padding: 18px 20px;
+    background-color: #c6c6c6;
+    border: 3px solid #1e1e1e;
+    /* Relieve: luz arriba-izquierda, sombra abajo-derecha */
+    box-shadow:
+        inset 4px 4px 0 #ffffff,
+        inset -4px -4px 0 #555555;
+}
+ 
+h2 {
+    margin-top: 0;
+    color: #3f3f3f;
+    font-size: 1.3em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+ 
+/* ---------- Buscador ---------- */
+#formBusqueda {
+    display: flex;
+    gap: 10px;
+}
+ 
+#formBusqueda input {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 3px solid #555555;
+    outline: none;
+}
+ 
+#formBusqueda input:focus {
+    border-color: #4aedd9;
+}
+ 
+#formBusqueda input::placeholder {
+    color: #a0a0a0;
+}
+ 
+/* ---------- Botones: bloque de piedra ---------- */
+button {
+    padding: 12px 22px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #3f3f3f;
+    background-color: #7d7d7d;
+    border: 3px solid #1e1e1e;
+    box-shadow:
+        inset 3px 3px 0 #b5b5b5,
+        inset -3px -3px 0 #4a4a4a;
+    cursor: pointer;
+}
+ 
+/* Al pasar el ratón se "convierte" en diamante */
+button:hover {
+    background-color: #1fa3a0;
+    box-shadow:
+        inset 3px 3px 0 #4aedd9,
+        inset -3px -3px 0 #137270;
+}
+ 
+button:active {
+    box-shadow:
+        inset -3px -3px 0 #4aedd9,
+        inset 3px 3px 0 #137270;
+}
+ 
+/* ---------- Mensajes ---------- */
+#mensaje {
+    margin-bottom: 0;
+    min-height: 1.2em;
+    color: #3e8a22;
+    font-weight: bold;
+}
+ 
+/* ---------- Tarjetas de items (ranura de inventario) ---------- */
+.tarjeta {
+    background-color: #8b8b8b;
+    border: 3px solid #1e1e1e;
+    box-shadow:
+        inset 3px 3px 0 #373737,
+        inset -3px -3px 0 #ffffff;
+    padding: 18px;
+    margin-bottom: 15px;
+    overflow: hidden; /* para que la imagen flotante no se salga */
+    color: #ffffff;
+}
+ 
+.tarjeta:hover {
+    background-color: #9a9a9a;
+}
+ 
+.tarjeta img {
+    width: 72px;
+    height: 72px;
+    image-rendering: pixelated;
+    float: left;
+    margin-right: 18px;
+    padding: 6px;
+    background-color: #c6c6c6;
+    border: 3px solid #1e1e1e;
+}
+ 
+.tarjeta h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.4em;
+    color: #4aedd9;
+    text-shadow: 2px 2px 0 #1e1e1e;
+}
+ 
+.tarjeta p {
+    line-height: 1.4;
+    text-shadow: 1px 1px 0 #3f3f3f;
+}
+ 
+.tarjeta strong {
+    color: #fcdc4d;
+}
+ 
+.categoria {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 13px;
+    color: #ffffff;
+    background-color: #5dbb3a;
+    border: 2px solid #1e1e1e;
+    box-shadow: inset -2px -2px 0 #3e8a22;
+}
+ 
+/* ---------- Pie de página: tierra y roca del fondo ---------- */
+footer {
+    text-align: center;
+    padding: 18px 15px;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #1e1e1e;
+    background: linear-gradient(180deg, #8b5a2b 0%, #5e3b1a 60%, #2b2b2b 100%);
+    border-top: 4px solid #1e1e1e;
+}
+ 
+footer p {
+    margin: 0;
+}
